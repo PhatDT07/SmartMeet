@@ -37,12 +37,12 @@ app.get('/', (req, res) => {
     });
 });
 
-// Khởi tạo Gemini API ưu tiên dòng Gemini 3.5 tốc độ cao (có fallback tự động)
+// Khởi tạo Gemini API ưu tiên dòng Gemini 3.5 siêu tốc (gemini-3.5-flash-lite phản hồi ~1-2s)
 const DEFAULT_MODELS = [
     process.env.GEMINI_MODEL,
-    'gemini-3.5-flash',
     'gemini-3.5-flash-lite',
     'gemini-3.8-flash',
+    'gemini-3.5-flash',
     'gemini-2.5-flash'
 ].filter(Boolean);
 
@@ -90,20 +90,16 @@ async function getWorkingStream(content, maxOutputTokens = 4096) {
 
     let lastError;
     for (const modelName of DEFAULT_MODELS) {
-        // Thử tắt thinking để tốc độ phản hồi nhanh nhất; nếu model không hỗ trợ thì chạy chuẩn
-        const configs = [
-            { temperature: 0.2, maxOutputTokens, thinkingConfig: { thinkingBudget: 0 } },
-            { temperature: 0.2, maxOutputTokens }
-        ];
-        for (const generationConfig of configs) {
-            try {
-                const model = genAI.getGenerativeModel({ model: modelName, generationConfig });
-                const streamResult = await model.generateContentStream(content, { timeout: 25000 });
-                return { streamResult, modelName };
-            } catch (err) {
-                lastError = err;
-                console.warn(`Model ${modelName} thất bại, thử cấu hình/model dự phòng...`, err.message);
-            }
+        try {
+            const model = genAI.getGenerativeModel({
+                model: modelName,
+                generationConfig: { temperature: 0.2, maxOutputTokens }
+            });
+            const streamResult = await model.generateContentStream(content, { timeout: 20000 });
+            return { streamResult, modelName };
+        } catch (err) {
+            lastError = err;
+            console.warn(`Model ${modelName} thất bại, thử model dự phòng...`, err.message);
         }
     }
     throw lastError;
