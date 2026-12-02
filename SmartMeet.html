@@ -57,9 +57,12 @@
             <a href="#intro" class="hover:text-primary transition-colors">Giới thiệu</a>
             <a href="#features" class="hover:text-primary transition-colors">Tính năng</a>
         </div>
-        <div class="flex gap-4 items-center">
+        <div class="flex gap-2.5 md:gap-3 items-center">
+            <button type="button" onclick="openApiKeyModal()" id="nav-apikey-btn" class="px-3 py-2 text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-full hover:bg-indigo-100 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap" title="Cấu hình Gemini API Key khi chạy trực tiếp trên GitHub Pages">
+                <i class="fa-solid fa-key"></i> <span id="nav-apikey-text">API Key</span>
+            </button>
             <button onclick="openModal('auth-modal', 'Đăng nhập')" class="hidden md:block text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">Đăng nhập</button>
-            <button onclick="openModal('auth-modal', 'Đăng ký tài khoản')" class="px-4 py-2 md:px-5 md:py-2.5 text-xs md:text-sm font-semibold bg-slate-900 text-white rounded-full hover:bg-primary shadow-lg hover:shadow-indigo-200 transition-all">Bắt đầu miễn phí</button>
+            <button onclick="openModal('auth-modal', 'Đăng ký tài khoản')" class="px-4 py-2 md:px-5 md:py-2.5 text-xs md:text-sm font-semibold bg-slate-900 text-white rounded-full hover:bg-primary shadow-lg hover:shadow-indigo-200 transition-all whitespace-nowrap">Bắt đầu miễn phí</button>
         </div>
     </nav>
 
@@ -268,6 +271,32 @@
         </div>
     </footer>
 
+    <div id="apikey-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm opacity-0 transition-opacity duration-300 px-4">
+        <div class="bg-white p-6 md:p-7 rounded-2xl w-full max-w-md shadow-2xl transform scale-95 transition-transform duration-300 relative">
+            <button type="button" onclick="closeModal('apikey-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-800 bg-slate-100 rounded-full w-8 h-8 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-lg md:text-xl font-bold mb-1 text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-key text-primary"></i> Cấu hình Gemini API Key
+            </h3>
+            <p class="text-slate-500 text-xs md:text-sm mb-4 leading-relaxed">
+                Khi chạy trên <strong>GitHub Pages</strong> (không có server Node.js), trình duyệt sẽ gọi trực tiếp <strong>Gemini 3.5</strong> bằng API key lưu cục bộ trên máy bạn (không gửi lên GitHub).
+            </p>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Google Gemini API Key</label>
+            <input type="password" id="gemini-key-input" placeholder="AIzaSy..." class="w-full border border-slate-300 p-3 rounded-xl mb-3 focus:ring-2 focus:ring-primary outline-none text-sm font-mono">
+            <p class="text-[11px] text-slate-500 mb-5">
+                Lấy key miễn phí tại <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="text-primary font-semibold underline">Google AI Studio</a>.
+            </p>
+            <div class="flex justify-between items-center gap-2">
+                <button type="button" onclick="clearSavedApiKey()" class="px-3 py-2 text-xs font-semibold text-red-600 hover:bg-red-50 rounded-lg transition">Xóa key</button>
+                <div class="flex gap-2">
+                    <button type="button" onclick="closeModal('apikey-modal')" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-lg transition">Đóng</button>
+                    <button type="button" onclick="saveApiKey()" class="px-5 py-2 text-xs font-semibold bg-primary text-white rounded-lg hover:bg-indigo-700 transition shadow-sm">Lưu Key</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div id="auth-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm opacity-0 transition-opacity duration-300 px-4">
         <div class="bg-white p-6 md:p-8 rounded-2xl w-full max-w-sm shadow-2xl transform scale-95 transition-transform duration-300 relative">
             <button onclick="closeModal('auth-modal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-800 bg-slate-100 rounded-full w-8 h-8 flex items-center justify-center transition">
@@ -310,10 +339,150 @@
         }
 
         // ==============================================================
-        // CODE XỬ LÝ GỌI BACKEND (STREAMING) PHẢN HỒI NHANH TẠO BIÊN BẢN
+        // CODE XỬ LÝ AI (HỖ TRỢ CẢ NODE BACKEND LẪN GITHUB PAGES TRỰC TIẾP)
         // ==============================================================
+        const GEMINI_DIRECT_MODELS = ['gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-2.5-flash'];
+        const API_KEY_STORAGE = 'smartmeet_gemini_api_key';
+
+        function isStaticHost() {
+            const h = window.location.hostname;
+            return h.endsWith('github.io') || h.endsWith('githubusercontent.com');
+        }
+
         function getApiBaseUrl() {
             return window.location.protocol === 'file:' ? 'http://localhost:3000' : '';
+        }
+
+        function getSavedApiKey() {
+            return (localStorage.getItem(API_KEY_STORAGE) || '').trim();
+        }
+
+        function refreshApiKeyBadge() {
+            const hasKey = Boolean(getSavedApiKey());
+            const textEl = document.getElementById('nav-apikey-text');
+            const btnEl = document.getElementById('nav-apikey-btn');
+            if (!textEl || !btnEl) return;
+            if (hasKey) {
+                textEl.innerText = 'API Key ✓';
+                btnEl.className = 'px-3 py-2 text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full hover:bg-emerald-100 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap';
+            } else {
+                textEl.innerText = 'API Key';
+                btnEl.className = 'px-3 py-2 text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-full hover:bg-indigo-100 transition-colors inline-flex items-center gap-1.5 whitespace-nowrap';
+            }
+        }
+
+        function openApiKeyModal() {
+            document.getElementById('gemini-key-input').value = getSavedApiKey();
+            openModal('apikey-modal');
+        }
+
+        function saveApiKey() {
+            const val = document.getElementById('gemini-key-input').value.trim();
+            if (!val) {
+                alert('Vui lòng dán Gemini API Key hợp lệ!');
+                return;
+            }
+            localStorage.setItem(API_KEY_STORAGE, val);
+            refreshApiKeyBadge();
+            closeModal('apikey-modal');
+        }
+
+        function clearSavedApiKey() {
+            localStorage.removeItem(API_KEY_STORAGE);
+            document.getElementById('gemini-key-input').value = '';
+            refreshApiKeyBadge();
+            closeModal('apikey-modal');
+        }
+
+        function cleanHtmlChunk(text) {
+            return text.replace(/```html\s*/gi, '').replace(/```/g, '');
+        }
+
+        function buildClientSummaryPrompt(meetingText) {
+            return `Bạn là trợ lý họp AI tốc độ cao, thông thạo Tiếng Việt, Tiếng Anh (bao gồm nói chêm song ngữ Việt-Anh) và Tiếng Nhật.
+Đọc đoạn nội dung cuộc họp dưới đây (có thể pha trộn song ngữ [VI-EN] và Tiếng Nhật [JA], kèm mốc thời gian như [00:15]) và trả về kết quả bằng **HTML thuần** (KHÔNG bọc trong \`\`\`html, chỉ dùng <h4>, <ul>, <li>, <strong>, <span class="text-indigo-600 font-mono text-xs">) gồm 3 phần ngắn gọn bằng Tiếng Việt:
+
+<h4>1. Tóm tắt chính (Summary)</h4>
+- Tóm tắt súc tích các ý chính, giữ lại mốc thời gian [MM:SS] tương ứng nếu có.
+- Tự động hiệu đính các từ tiếng Anh bị nhận diện giọng nói sai chính tả trong câu song ngữ Việt-Anh, và dịch tự nhiên các đoạn tiếng Anh/tiếng Nhật sang tiếng Việt.
+
+<h4>2. Đầu việc cần làm (Action Items)</h4>
+- Liệt kê cụ thể: Việc cần làm, Người phụ trách (nếu có), Thời hạn / Mốc thời gian nhắc tới.
+
+<h4>3. Điểm nhấn & Quyết định quan trọng</h4>
+- Các quyết định đã chốt hoặc câu hỏi cần theo dõi thêm.
+
+Nội dung cuộc họp:
+"""
+${meetingText}
+"""`;
+        }
+
+        async function streamGeminiDirect(parts, maxOutputTokens, onChunk) {
+            const apiKey = getSavedApiKey();
+            if (!apiKey) {
+                openApiKeyModal();
+                throw new Error('Vui lòng nhập Gemini API Key để dùng AI trực tiếp trên trình duyệt.');
+            }
+
+            let lastErr = null;
+            for (const modelName of GEMINI_DIRECT_MODELS) {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`;
+                const res = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts }],
+                        generationConfig: { temperature: 0.25, maxOutputTokens }
+                    })
+                });
+
+                if (!res.ok) {
+                    const errText = await res.text().catch(() => '');
+                    lastErr = new Error(`Model ${modelName} lỗi (${res.status}): ${errText.slice(0, 160)}`);
+                    continue;
+                }
+
+                const reader = res.body.getReader();
+                const decoder = new TextDecoder('utf-8');
+                let buffer = '';
+                let fullText = '';
+
+                while (true) {
+                    const { value, done } = await reader.read();
+                    if (done) break;
+                    buffer += decoder.decode(value, { stream: true });
+                    const lines = buffer.split('\n');
+                    buffer = lines.pop() || '';
+                    for (const line of lines) {
+                        if (!line.startsWith('data:')) continue;
+                        const payload = line.slice(5).trim();
+                        if (!payload || payload === '[DONE]') continue;
+                        try {
+                            const json = JSON.parse(payload);
+                            const text = json?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || '';
+                            if (text) {
+                                fullText += text;
+                                if (onChunk) onChunk(text);
+                            }
+                        } catch (_) {}
+                    }
+                }
+                return { modelName, fullText };
+            }
+            throw lastErr || new Error('Không gọi được Gemini API. Hãy kiểm tra lại API Key của bạn.');
+        }
+
+        function blobToBase64(blob) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onloadend = () => {
+                    const dataUrl = reader.result || '';
+                    resolve(String(dataUrl).split(',')[1] || '');
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(blob);
+            });
         }
 
         async function runAISummary() {
@@ -343,6 +512,30 @@
             resultContent.innerHTML = '<div class="flex items-center justify-center py-6 text-slate-500 font-medium"><div class="loader mr-3"></div> Đang kết nối AI (Streaming)...</div>';
 
             try {
+                // Nếu chạy trên GitHub Pages (hoặc đã nhập API Key trực tiếp), gọi Gemini 3.5 trực tiếp
+                if (isStaticHost() || getSavedApiKey()) {
+                    let accumulated = '';
+                    const { modelName } = await streamGeminiDirect(
+                        [{ text: buildClientSummaryPrompt(textInput) }],
+                        1024,
+                        (chunk) => {
+                            const cleaned = cleanHtmlChunk(chunk);
+                            if (!cleaned) return;
+                            if (firstChunkTime === null) {
+                                firstChunkTime = ((performance.now() - startTime) / 1000).toFixed(2);
+                                btnText.innerText = "Đang nhận kết quả...";
+                            }
+                            accumulated += cleaned;
+                            resultContent.innerHTML = accumulated;
+                        }
+                    );
+                    const totalTime = ((performance.now() - startTime) / 1000).toFixed(2);
+                    speedBadge.innerText = `⚡ ${modelName} • Phản hồi đầu: ${firstChunkTime || totalTime}s • Xong: ${totalTime}s`;
+                    speedBadge.classList.remove('hidden');
+                    return;
+                }
+
+                // Mặc định trên local server.js
                 const response = await fetch(`${getApiBaseUrl()}/api/summarize-stream`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -382,11 +575,11 @@
                 speedBadge.innerText = `⚡ ${modelUsed} • Phản hồi đầu: ${firstChunkTime || totalTime}s • Xong: ${totalTime}s`;
                 speedBadge.classList.remove('hidden');
             } catch (error) {
-                console.error("Lỗi Fetch:", error);
+                console.error("Lỗi AI:", error);
                 resultContent.innerHTML = `
-                    <div class="p-4 bg-red-50 text-red-600 rounded-lg border border-red-200">
-                        <strong><i class="fa-solid fa-triangle-exclamation"></i> Không thể kết nối đến máy chủ Backend!</strong>
-                        <p class="mt-2 text-sm">Vui lòng đảm bảo bạn đã khởi động file <code>server.js</code> (Node.js) ở cổng 3000.</p>
+                    <div class="p-4 bg-red-50 text-red-600 rounded-lg border border-red-200 text-sm">
+                        <strong><i class="fa-solid fa-triangle-exclamation"></i> ${escapeHtml(error.message || 'Không thể kết nối AI!')}</strong>
+                        <p class="mt-2">Nếu đang dùng bản web trên GitHub Pages, hãy bấm nút <strong>API Key</strong> trên thanh menu để dán Gemini API Key của bạn.</p>
                     </div>`;
             } finally {
                 btnText.innerText = "Phân tích & Tóm tắt bằng AI";
@@ -866,22 +1059,52 @@
 
             try {
                 const startTime = performance.now();
-                const response = await fetch(`${getApiBaseUrl()}/api/transcribe-audio`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': lastRecordedBlob.type || 'audio/webm',
-                        'X-Lang-Hint': currentLang
-                    },
-                    body: lastRecordedBlob
-                });
+                let resultSegments = [];
 
-                const result = await response.json();
-                if (!response.ok || !result.success) {
-                    alert(result.message || 'Lỗi khi chép lời âm thanh bằng AI.');
-                    return;
+                if (isStaticHost() || getSavedApiKey()) {
+                    const base64Audio = await blobToBase64(lastRecordedBlob);
+                    const mimeType = (lastRecordedBlob.type || 'audio/webm').split(';')[0].trim();
+                    const audioPrompt = `Bạn là chuyên gia chép lời cuộc họp đa ngôn ngữ (Tiếng Việt, Tiếng Anh, song ngữ Việt-Anh và Tiếng Nhật).
+Hãy nghe toàn bộ đoạn ghi âm cuộc họp này và chép lại đầy đủ nội dung theo từng đoạn nói kèm mốc thời gian chính xác.
+Ngữ cảnh ngôn ngữ chính: ${currentLang === 'ja-JP' ? 'Tiếng Nhật (có thể xen Việt/Anh)' : 'Song ngữ Việt + Anh (có thể xen Tiếng Nhật)'}.
+CHỈ trả về JSON hợp lệ (KHÔNG giải thích, KHÔNG markdown \`\`\`json):
+{"segments":[{"time":"MM:SS","seconds":0,"lang":"VI-EN hoặc JA","speaker":"Người nói 1","text":"Nguyên văn","translation":"Dịch tiếng Việt nếu câu gốc hoàn toàn là tiếng Anh/Nhật, ngược lại để rỗng"}]}`;
+
+                    const { fullText } = await streamGeminiDirect(
+                        [
+                            { inlineData: { mimeType, data: base64Audio } },
+                            { text: audioPrompt }
+                        ],
+                        4096
+                    );
+                    const cleaned = fullText.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```$/i, '').trim();
+                    let parsed = { segments: [] };
+                    try {
+                        parsed = JSON.parse(cleaned);
+                    } catch (_) {
+                        const m = cleaned.match(/\{[\s\S]*\}/);
+                        if (m) parsed = JSON.parse(m[0]);
+                    }
+                    resultSegments = Array.isArray(parsed.segments) ? parsed.segments : [];
+                } else {
+                    const response = await fetch(`${getApiBaseUrl()}/api/transcribe-audio`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': lastRecordedBlob.type || 'audio/webm',
+                            'X-Lang-Hint': currentLang
+                        },
+                        body: lastRecordedBlob
+                    });
+
+                    const result = await response.json();
+                    if (!response.ok || !result.success) {
+                        alert(result.message || 'Lỗi khi chép lời âm thanh bằng AI.');
+                        return;
+                    }
+                    resultSegments = result.segments || [];
                 }
 
-                if (!result.segments || result.segments.length === 0) {
+                if (resultSegments.length === 0) {
                     alert('AI không phát hiện lời nói rõ ràng trong đoạn ghi âm này.');
                     return;
                 }
@@ -891,7 +1114,7 @@
                 document.getElementById('timeline-list').innerHTML = '';
                 document.getElementById('meeting-input').value = '';
 
-                result.segments.forEach(item => {
+                resultSegments.forEach(item => {
                     const sec = Number(item.seconds) || 0;
                     addTranscriptSegment({
                         seconds: sec,
@@ -905,13 +1128,13 @@
                 });
 
                 const tookSec = ((performance.now() - startTime) / 1000).toFixed(1);
-                btnText.innerText = `Đã chép xong (${result.segments.length} đoạn • ${tookSec}s)`;
+                btnText.innerText = `Đã chép xong (${resultSegments.length} đoạn • ${tookSec}s)`;
                 setTimeout(() => {
                     btnText.innerText = 'Chép lời AI cả 2 phía + Mốc giờ';
                 }, 4000);
             } catch (err) {
                 console.error('Lỗi chép lời audio:', err);
-                alert('Không thể kết nối đến server để chép lời. Hãy đảm bảo server.js đang chạy.');
+                alert(err.message || 'Không thể kết nối AI để chép lời.');
             } finally {
                 btn.disabled = false;
                 icon.className = 'fa-solid fa-sparkles';
@@ -1106,6 +1329,7 @@
             }
         }
 
+        refreshApiKeyBadge();
         initSpeechRecognition();
     </script>
 </body>
