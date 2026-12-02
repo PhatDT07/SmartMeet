@@ -48,15 +48,14 @@
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased font-sans flex flex-col min-h-screen overflow-x-hidden">
 
-    <nav class="container mx-auto px-6 py-5 flex justify-between items-center bg-transparent relative z-10">
+    <nav class="container mx-auto px-6 py-4 flex justify-between items-center bg-transparent relative z-10">
         <div class="text-2xl font-extrabold text-primary flex items-center gap-2 cursor-pointer">
             <i class="fa-solid fa-bolt text-yellow-500"></i> SmartMeet
         </div>
         <div class="hidden md:flex space-x-8 text-sm font-semibold text-slate-600">
-            <a href="#demo" class="hover:text-primary transition-colors">Cách hoạt động</a>
-            <a href="#live-tryout" class="hover:text-primary transition-colors">Dùng thử AI</a>
+            <a href="#live-tryout" class="text-primary transition-colors">Thu âm & AI</a>
+            <a href="#intro" class="hover:text-primary transition-colors">Giới thiệu</a>
             <a href="#features" class="hover:text-primary transition-colors">Tính năng</a>
-            <a href="#pricing" class="hover:text-primary transition-colors">Bảng giá</a>
         </div>
         <div class="flex gap-4 items-center">
             <button onclick="openModal('auth-modal', 'Đăng nhập')" class="hidden md:block text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">Đăng nhập</button>
@@ -64,133 +63,179 @@
         </div>
     </nav>
 
-    <header class="container mx-auto px-4 md:px-6 pt-12 md:pt-16 pb-16 md:pb-20 text-center relative overflow-hidden">
-        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[300px] md:w-[600px] h-[300px] md:h-[400px] bg-primary/20 blur-[80px] md:blur-[100px] rounded-full pointer-events-none z-0"></div>
-        <div class="relative z-10 max-w-4xl mx-auto">
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 rounded-full bg-indigo-50 border border-indigo-100 text-primary text-xs md:text-sm font-medium mb-6 md:mb-8">
-                <span class="relative flex h-2 w-2 md:h-2.5 md:w-2.5">
-                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                  <span class="relative inline-flex rounded-full h-2 w-2 md:h-2.5 md:w-2.5 bg-primary"></span>
-                </span>
-                Tích hợp sẵn Zoom, Google Meet & Microsoft Teams
-            </div>
-            <h1 class="text-3xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 mb-6 leading-tight">
-                Mọi cuộc họp online, <br class="hidden md:block">được <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple-500">dịch & tóm tắt</span> ngay tức thì.
-            </h1>
-            <p class="text-base md:text-lg lg:text-xl text-slate-600 mb-8 md:mb-10 max-w-2xl mx-auto leading-relaxed px-2">
-                SmartMeet nghe cuộc họp của bạn trên Zoom, Google Meet hay Microsoft Teams, dịch sang tiếng Việt theo thời gian thực và tự sinh biên bản gọn gàng ngay khi kết thúc.
-            </p>
-            <div class="flex flex-col sm:flex-row justify-center gap-3 md:gap-4 px-4">
-                <button onclick="openModal('invite-modal')" class="px-6 py-3 md:px-8 md:py-4 text-sm md:text-base font-semibold bg-primary text-white rounded-xl hover:bg-indigo-700 shadow-xl shadow-indigo-200/50 transition-all flex items-center justify-center gap-2 md:gap-3">
-                    Mời Bot vào cuộc họp <i class="fa-solid fa-link"></i>
-                </button>
-                <a href="#live-tryout" class="px-6 py-3 md:px-8 md:py-4 text-sm md:text-base font-semibold bg-white border border-slate-200 text-slate-700 rounded-xl hover:bg-slate-50 hover:border-slate-300 transition-all flex items-center justify-center gap-2 md:gap-3 shadow-sm">
-                    <i class="fa-solid fa-wand-magic-sparkles text-primary"></i> Dùng thử AI Tóm tắt
-                </a>
-            </div>
-        </div>
-    </header>
-
-    <section id="demo" class="py-16 md:py-20 bg-white border-y border-slate-100">
-        <div class="container mx-auto px-4 md:px-6">
-            <div class="flex flex-col lg:flex-row items-center gap-10 md:gap-16 max-w-6xl mx-auto">
-                <div class="lg:w-1/2 text-center lg:text-left">
-                    <div class="inline-block p-3 bg-blue-50 rounded-xl text-blue-600 mb-4 md:mb-6">
-                        <i class="fa-solid fa-language text-xl md:text-2xl"></i>
-                    </div>
-                    <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold mb-4 md:mb-6 text-slate-900 leading-snug">Phá vỡ rào cản ngôn ngữ<br class="hidden md:block">trong mọi cuộc họp</h2>
-                    <p class="text-base md:text-lg text-slate-600 mb-6 md:mb-8 leading-relaxed">Nhấn <strong>"Xem Demo"</strong> để thấy cách AI xử lý ngôn ngữ đa quốc gia và chuyển thành phụ đề tiếng Việt. Tự động nhận diện người nói để dễ dàng theo dõi.</p>
-
-                    <button onclick="startDemo()" id="demo-btn" class="px-5 py-3 md:px-6 md:py-3 bg-slate-900 text-white text-sm md:text-base rounded-lg hover:bg-slate-800 transition-colors shadow-lg flex items-center justify-center gap-2 mb-8 mx-auto lg:mx-0 w-full md:w-auto">
-                        <i class="fa-solid fa-play text-yellow-500"></i> Bắt đầu chạy Demo
-                    </button>
+    <!-- KHU VỰC CHÍNH: THU ÂM CUỘC HỌP (TAB MEET/ZOOM + MICRO) & TẠO BIÊN BẢN AI -->
+    <section id="live-tryout" class="pt-6 md:pt-10 pb-14 md:pb-20 bg-gradient-to-b from-indigo-50/70 via-slate-50 to-white border-b border-slate-100 relative overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[320px] md:w-[680px] h-[260px] bg-primary/15 blur-[90px] rounded-full pointer-events-none z-0"></div>
+        <div class="container mx-auto px-4 md:px-6 max-w-4xl relative z-10">
+            <div class="text-center mb-6 md:mb-8">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-primary text-xs font-semibold mb-3">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+                    </span>
+                    Thu âm trực tiếp Tab Google Meet / Zoom / Teams + Micro • Không cần Bot
                 </div>
+                <h1 class="text-2xl md:text-4xl font-extrabold mb-2 text-slate-900 tracking-tight">Thu âm Cuộc họp & Tạo Biên bản AI</h1>
+                <p class="text-sm md:text-base text-slate-600 max-w-2xl mx-auto">Thu trọn cả <strong>tiếng người bên kia trong cuộc họp</strong> lẫn <strong>micro của bạn</strong>, hỗ trợ song ngữ <strong>Việt + Anh</strong> và <strong>Tiếng Nhật</strong>, tự lưu mốc thời gian.</p>
+            </div>
 
-                <div class="lg:w-1/2 w-full">
-                    <div class="bg-slate-900 rounded-xl md:rounded-2xl shadow-2xl overflow-hidden border border-slate-700 relative flex flex-col">
-                        <div class="bg-slate-800/80 px-3 py-2 md:px-4 md:py-3 flex items-center gap-2 border-b border-slate-700/50 backdrop-blur-sm">
-                            <div class="flex gap-1.5">
-                                <div class="w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-red-500"></div>
-                                <div class="w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-yellow-500"></div>
-                                <div class="w-2.5 h-2.5 md:w-3 md:h-3 rounded-full bg-green-500"></div>
-                            </div>
-                            <div class="mx-auto text-[10px] md:text-xs text-slate-400 font-medium bg-slate-900 px-3 py-1 md:py-1.5 rounded-md flex items-center gap-2 truncate max-w-[200px] md:max-w-xs">
-                                <i class="fa-solid fa-lock text-[8px] md:text-[10px]"></i> meet.google.com/abc-xyz
-                            </div>
+            <div class="bg-white p-5 md:p-7 rounded-2xl shadow-lg shadow-slate-200/60 border border-slate-200 space-y-5">
+                <!-- Hàng 1: Chọn nguồn thu âm & Nút bắt đầu thu -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-slate-500 uppercase tracking-wide whitespace-nowrap mr-1">Nguồn thu:</span>
+                        <button type="button" onclick="setRecordSource('tab-mic')" id="source-tab-mic" class="source-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all whitespace-nowrap bg-indigo-600 text-white border-indigo-600 shadow-sm inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-display"></i> Tab Cuộc họp + Micro
+                            <span class="text-[10px] bg-white/20 px-1.5 py-0.5 rounded">Meet / Zoom</span>
+                        </button>
+                        <button type="button" onclick="setRecordSource('mic')" id="source-mic" class="source-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all whitespace-nowrap bg-white text-indigo-600 border-indigo-200 hover:border-indigo-400 hover:bg-indigo-50/50 inline-flex items-center gap-1.5">
+                            <i class="fa-solid fa-microphone"></i> Chỉ Micro
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-2.5 shrink-0">
+                        <div id="meeting-timer-badge" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-100 text-slate-700 font-mono text-xs font-bold whitespace-nowrap">
+                            <span id="live-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+                            <span id="meeting-timer">00:00</span>
                         </div>
-
-                        <div class="grid grid-cols-2 gap-1.5 md:gap-2 p-2 md:p-3 bg-slate-950 border-b border-slate-800">
-                            <div class="relative rounded-lg overflow-hidden h-24 md:h-36 bg-slate-800 group">
-                                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=300" class="w-full h-full object-cover opacity-80" alt="Video">
-                                <div class="absolute bottom-1 left-1 md:bottom-2 md:left-2 text-[10px] md:text-xs bg-black/60 px-1.5 py-0.5 md:px-2 md:py-1 rounded text-white flex items-center gap-1">
-                                    <i class="fa-solid fa-microphone text-[8px] md:text-[10px]"></i> David (CEO)
-                                </div>
-                            </div>
-                            <div class="relative rounded-lg overflow-hidden h-24 md:h-36 bg-slate-800">
-                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=300" class="w-full h-full object-cover opacity-80" alt="Video">
-                                <div class="absolute bottom-1 left-1 md:bottom-2 md:left-2 text-[10px] md:text-xs bg-black/60 px-1.5 py-0.5 md:px-2 md:py-1 rounded text-white flex items-center gap-1">
-                                    <i class="fa-solid fa-microphone-slash text-red-400 text-[8px] md:text-[10px]"></i> Linh (Design)
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="p-3 md:p-5 h-[220px] md:h-[280px] flex flex-col bg-slate-900 relative">
-                            <div class="flex justify-between items-center mb-3 md:mb-4 pb-2 border-b border-slate-800">
-                                <div class="flex items-center gap-2 text-white font-medium text-xs md:text-sm">
-                                    <span id="recording-dot" class="w-2 h-2 rounded-full bg-slate-600"></span>
-                                    <span id="recording-text">Chưa bắt đầu dịch</span>
-                                </div>
-                            </div>
-
-                            <div class="flex-1 overflow-y-auto space-y-3 md:space-y-4 pr-1 md:pr-2 custom-scrollbar" id="transcript-container">
-                                <div class="flex h-full items-center justify-center text-slate-500 text-xs md:text-sm italic text-center px-4">
-                                    Nhấn "Bắt đầu chạy Demo" để xem AI dịch theo thời gian thực...
-                                </div>
-                            </div>
-                        </div>
+                        <button type="button" id="record-btn" onclick="toggleRecording()" class="px-4 py-2 bg-red-600 text-white text-xs md:text-sm font-semibold rounded-xl hover:bg-red-700 shadow-md shadow-red-200 transition-all whitespace-nowrap inline-flex items-center gap-2">
+                            <i class="fa-solid fa-circle-dot" id="mic-icon"></i> <span id="record-text">Bắt đầu thu âm</span>
+                        </button>
                     </div>
                 </div>
-            </div>
-        </div>
-    </section>
 
-    <section id="live-tryout" class="py-16 md:py-24 bg-indigo-50/40 border-y border-slate-100">
-        <div class="container mx-auto px-6 max-w-4xl">
-            <div class="text-center mb-10">
-                <span class="text-primary font-bold tracking-wider uppercase text-sm mb-2 block">Testing Môi Trường Thực</span>
-                <h2 class="text-2xl md:text-4xl font-bold mb-4 text-slate-900">Trải nghiệm AI Tạo Biên Bản</h2>
-                <p class="text-sm md:text-base text-slate-600 max-w-2xl mx-auto">Sử dụng Microphone để thu âm trực tiếp cuộc họp hoặc dán văn bản vào ô bên dưới. AI sẽ tự động phân tích để tạo Tóm tắt và Action Items.</p>
-            </div>
-            
-            <div class="bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200">
-                
-                <div class="flex justify-between items-center mb-2">
-                    <label class="block text-sm font-semibold text-slate-700">Nội dung cuộc họp (Transcript)</label>
-                    <button id="record-btn" onclick="toggleRecording()" class="px-3 py-1.5 bg-red-50 text-red-600 text-xs font-semibold rounded-lg border border-red-200 hover:bg-red-100 transition-colors flex items-center gap-2">
-                        <i class="fa-solid fa-microphone" id="mic-icon"></i> <span id="record-text">Thu âm trực tiếp</span>
-                    </button>
+                <!-- Hàng 2: Chọn ngôn ngữ (cố định 1 hàng gọn gàng) + Gợi ý nguồn Tab riêng dòng -->
+                <div class="space-y-3">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-slate-500 uppercase tracking-wide whitespace-nowrap mr-1">Ngôn ngữ:</span>
+                        <button type="button" onclick="setLanguage('vi-en')" id="lang-vi-en" class="lang-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all whitespace-nowrap inline-flex items-center gap-1.5 bg-indigo-600 text-white border-indigo-600 shadow-sm">
+                            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/20">VI / EN</span>
+                            <span>Việt + Anh</span>
+                        </button>
+                        <button type="button" onclick="setLanguage('ja-JP')" id="lang-ja-JP" class="lang-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all whitespace-nowrap inline-flex items-center gap-1.5 bg-white text-slate-600 border-slate-200 hover:border-indigo-400 hover:text-indigo-600">
+                            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">JP</span>
+                            <span>日本語</span>
+                        </button>
+                    </div>
+
+                    <div id="tab-audio-tip" class="text-xs text-indigo-700 bg-indigo-50/80 border border-indigo-100 px-3.5 py-2 rounded-xl flex items-center gap-2">
+                        <i class="fa-solid fa-circle-info shrink-0"></i>
+                        <span>Khi bấm thu âm, chọn thẻ <strong>Google Meet / Zoom / Teams</strong> và bật <strong>"Chia sẻ âm thanh thẻ"</strong> (Share tab audio).</span>
+                    </div>
                 </div>
-                
-                <textarea id="meeting-input" rows="7" class="w-full border border-slate-300 p-4 rounded-xl mb-4 focus:ring-2 focus:ring-primary focus:border-primary outline-none text-sm text-slate-700 custom-scrollbar resize-none" placeholder="Bấm nút Thu âm và thử nói gì đó, hoặc dán văn bản vào đây..."></textarea>
 
-                <div class="flex justify-end">
-                    <button id="summarize-btn" onclick="runAISummary()" class="px-6 py-3 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-indigo-700 shadow-lg shadow-indigo-200 transition-all flex items-center gap-2">
+                <!-- Khung hiển thị chữ nhận diện tức thì (Interim real-time) -->
+                <div id="live-interim-box" class="hidden px-4 py-3 rounded-xl bg-indigo-50/80 border border-indigo-200 flex items-start gap-3">
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-primary bg-white px-2 py-0.5 rounded-md border border-indigo-100 shrink-0 mt-0.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping"></span>
+                        <span id="live-interim-source">Tab + Mic</span>
+                        <span>•</span>
+                        <span id="live-interim-lang">VI-EN</span>
+                    </span>
+                    <p id="live-interim-text" class="text-sm text-slate-700 italic leading-relaxed">Đang lắng nghe...</p>
+                </div>
+
+                <!-- Trình phát lại file ghi âm cuộc họp & Chép lời AI toàn bộ 2 phía -->
+                <div id="audio-playback-box" class="hidden p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-700">
+                            <i class="fa-solid fa-headphones text-primary"></i>
+                            <span>Bản ghi âm cuộc họp</span>
+                            <span id="audio-duration-badge" class="hidden px-2 py-0.5 rounded bg-indigo-50 text-primary font-mono text-[11px] font-bold"></span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" id="transcribe-audio-btn" onclick="transcribeRecordedAudio()" class="px-3 py-1.5 bg-indigo-600 text-white rounded-lg text-xs font-semibold hover:bg-indigo-700 transition-colors inline-flex items-center gap-1.5 shadow-sm">
+                                <i class="fa-solid fa-sparkles"></i> <span id="transcribe-btn-text">Chép lời AI cả 2 phía + Mốc giờ</span>
+                            </button>
+                            <a id="download-audio-btn" download="SmartMeet-recording.webm" class="px-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs font-semibold text-slate-700 hover:text-primary hover:border-primary/40 transition-colors inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-download"></i> Tải ghi âm
+                            </a>
+                        </div>
+                    </div>
+                    <audio id="recorded-audio" controls class="w-full h-10"></audio>
+                    <p class="text-[11px] text-slate-500">
+                        <i class="fa-solid fa-wand-magic-sparkles text-primary mr-1"></i>
+                        Bấm <strong>"Chép lời AI cả 2 phía + Mốc giờ"</strong> để Gemini 3.5 nghe trực tiếp bản ghi âm (gồm cả tiếng người bên kia trên Google Meet/Zoom) và tự động tạo phụ đề chuẩn kèm mốc <code>[MM:SS]</code>.
+                    </p>
+                </div>
+
+                <!-- Nhật ký theo mốc thời gian (Timeline) -->
+                <div id="timeline-wrapper" class="hidden">
+                    <div class="flex items-center justify-between mb-2">
+                        <label class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                            <i class="fa-regular fa-clock text-primary"></i> Nhật ký mốc thời gian (<span id="segment-count">0</span> đoạn)
+                        </label>
+                        <span class="text-[11px] text-slate-400">Bấm mốc [MM:SS] để tua đúng đoạn đã nói</span>
+                    </div>
+                    <div id="timeline-list" class="max-h-60 overflow-y-auto space-y-2 p-3 bg-slate-50 rounded-xl border border-slate-200 custom-scrollbar"></div>
+                </div>
+
+                <!-- Ô nội dung Transcript có thể chỉnh sửa trực tiếp -->
+                <div>
+                    <div class="flex flex-wrap justify-between items-center gap-2 mb-2">
+                        <label for="meeting-input" class="block text-sm font-semibold text-slate-700">Nội dung cuộc họp (Transcript kèm thời gian)</label>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button type="button" onclick="insertManualTimestamp()" class="px-2.5 py-1 text-xs font-medium text-indigo-600 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition-colors" title="Chèn mốc thời gian hiện tại">
+                                <i class="fa-regular fa-clock mr-1"></i>Đánh dấu giờ
+                            </button>
+                            <button type="button" onclick="copyTranscript()" class="px-2.5 py-1 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors">
+                                <i class="fa-regular fa-copy mr-1"></i>Sao chép
+                            </button>
+                            <button type="button" onclick="downloadTranscript()" class="px-2.5 py-1 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors">
+                                <i class="fa-solid fa-file-arrow-down mr-1"></i>Tải .txt
+                            </button>
+                            <button type="button" onclick="clearMeetingData()" class="px-2.5 py-1 text-xs font-medium text-red-600 bg-red-50 hover:bg-red-100 rounded-lg transition-colors">
+                                <i class="fa-regular fa-trash-can mr-1"></i>Xóa
+                            </button>
+                        </div>
+                    </div>
+                    <textarea id="meeting-input" rows="7" class="w-full border border-slate-300 p-4 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary outline-none text-sm text-slate-700 font-mono leading-relaxed custom-scrollbar resize-y" placeholder="Chọn Tab Cuộc họp + Micro (hoặc Chỉ Micro) rồi bấm Bắt đầu thu âm, hoặc dán nội dung cuộc họp vào đây..."></textarea>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <p class="text-xs text-slate-500">
+                        <i class="fa-solid fa-bolt text-yellow-500 mr-1"></i>
+                        Ghi âm liên tục không giới hạn thời gian • Đổi nhanh <strong>Việt + Anh</strong> / <strong>日本語</strong> ngay khi đang họp.
+                    </p>
+                    <button type="button" id="summarize-btn" onclick="runAISummary()" class="px-6 py-3 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-indigo-700 shadow-lg shadow-indigo-200 transition-all flex items-center justify-center gap-2 shrink-0">
                         <i class="fa-solid fa-wand-magic-sparkles"></i> <span id="btn-ai-text">Phân tích & Tóm tắt bằng AI</span>
                     </button>
                 </div>
 
-                <div id="ai-result-box" class="hidden mt-8 border-t border-slate-100 pt-6">
-                    <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
-                        <i class="fa-solid fa-robot text-primary"></i> Biên bản được tạo bởi AI
-                    </h3>
-                    <div id="ai-result-content" class="text-sm text-slate-700 p-6 bg-slate-50 rounded-xl border border-slate-200 leading-relaxed">
-                        </div>
+                <div id="ai-result-box" class="hidden mt-6 border-t border-slate-100 pt-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-robot text-primary"></i> Biên bản được tạo bởi AI
+                        </h3>
+                        <span id="ai-speed-badge" class="hidden text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full"></span>
+                    </div>
+                    <div id="ai-result-content" class="text-sm text-slate-700 p-5 md:p-6 bg-slate-50 rounded-xl border border-slate-200 leading-relaxed"></div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="features" class="py-16 md:py-24 bg-white">
+    <!-- PHẦN GIỚI THIỆU (ĐÃ ĐẨY XUỐNG DƯỚI KHU VỰC THU ÂM) -->
+    <header id="intro" class="container mx-auto px-4 md:px-6 pt-14 md:pt-20 pb-14 md:pb-18 text-center relative overflow-hidden">
+        <div class="relative z-10 max-w-4xl mx-auto">
+            <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight text-slate-900 mb-5 leading-tight">
+                Mọi cuộc họp online, <br class="hidden md:block">được <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-purple-500">ghi âm, dịch & tóm tắt</span> ngay trên trình duyệt.
+            </h2>
+            <p class="text-base md:text-lg text-slate-600 mb-8 max-w-2xl mx-auto leading-relaxed px-2">
+                Không cần mời Bot gây ngại trong phòng họp. SmartMeet thu trực tiếp âm thanh từ tab Zoom, Google Meet hoặc Microsoft Teams cùng micro của bạn và tự sinh biên bản gọn gàng bằng Gemini AI.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-3 md:gap-4 px-4">
+                <button type="button" onclick="startMeetingWithSource('tab-mic')" class="px-6 py-3 md:px-8 md:py-4 text-sm md:text-base font-semibold bg-primary text-white rounded-xl hover:bg-indigo-700 shadow-xl shadow-indigo-200/50 transition-all inline-flex items-center justify-center gap-2 md:gap-3 whitespace-nowrap">
+                    <i class="fa-solid fa-display"></i> Thu âm Tab Google Meet / Zoom ngay
+                </button>
+                <button type="button" onclick="startMeetingWithSource('mic')" class="px-6 py-3 md:px-8 md:py-4 text-sm md:text-base font-semibold bg-white border border-indigo-200 text-indigo-600 rounded-xl hover:bg-indigo-50 hover:border-indigo-400 transition-all inline-flex items-center justify-center gap-2 shadow-sm whitespace-nowrap">
+                    <i class="fa-solid fa-microphone"></i> Chỉ Micro
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section id="features" class="py-16 md:py-24 bg-white border-t border-slate-100">
         <div class="container mx-auto px-6 text-center max-w-6xl">
             <h2 class="text-2xl md:text-4xl font-bold mb-4 text-slate-900">Biên bản họp tự động</h2>
             <p class="text-sm md:text-base text-slate-500 max-w-2xl mx-auto mb-4">Mỗi cuộc họp kết thúc, SmartMeet tự động đóng gói lại thành biên bản gọn gàng, không cần ai phải gõ tay.</p>
@@ -206,68 +251,9 @@
                     <p class="text-sm md:text-base text-slate-600">Ghi lại các quyết định chính và tóm tắt ngắn gọn các luận điểm quan trọng để bạn review trong 1 phút.</p>
                 </div>
                 <div class="bg-slate-50 p-6 md:p-8 rounded-2xl shadow-sm border border-slate-100 hover:border-orange-500/50 transition-colors">
-                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-xl md:rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-xl md:text-2xl mb-4 md:mb-6"><i class="fa-brands fa-slack"></i></div>
-                    <h3 class="text-lg md:text-xl font-bold text-slate-900 mb-2 md:mb-3">Gửi thẳng vào nhóm</h3>
-                    <p class="text-sm md:text-base text-slate-600">Biên bản được gửi tự động trực tiếp vào kênh Slack/Zalo nhóm mà bạn không cần copy-paste.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="pricing" class="py-16 md:py-24 bg-slate-50 border-t border-slate-200">
-        <div class="container mx-auto px-6 max-w-6xl">
-            <div class="text-center mb-12 md:mb-16">
-                <h2 class="text-2xl md:text-4xl font-bold mb-4 text-slate-900">Bảng giá đơn giản, minh bạch</h2>
-                <p class="text-sm md:text-base text-slate-500 max-w-2xl mx-auto">Chọn gói phù hợp với nhu cầu của bạn. Nâng cấp hoặc hủy bất kỳ lúc nào.</p>
-            </div>
-            
-            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto items-center">
-                <div class="border border-slate-200 rounded-2xl p-8 bg-white hover:shadow-lg transition-shadow">
-                    <h3 class="text-xl font-bold text-slate-900 mb-2">Cơ bản</h3>
-                    <p class="text-slate-500 text-sm mb-6">Dành cho cá nhân dùng thử</p>
-                    <div class="mb-6">
-                        <span class="text-4xl font-extrabold text-slate-900">0đ</span>
-                        <span class="text-slate-500">/tháng</span>
-                    </div>
-                    <ul class="space-y-4 mb-8 text-sm text-slate-600">
-                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-500"></i> 10 cuộc họp/tháng</li>
-                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-500"></i> Giới hạn 45 phút/cuộc họp</li>
-                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-500"></i> Dịch 3 ngôn ngữ</li>
-                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-500"></i> Tóm tắt văn bản chuẩn</li>
-                    </ul>
-                    <button class="w-full py-3 rounded-xl border border-slate-300 font-semibold text-slate-700 hover:bg-slate-50 transition-colors" onclick="openModal('auth-modal', 'Đăng ký tài khoản')">Bắt đầu miễn phí</button>
-                </div>
-
-                <div class="border-2 border-primary rounded-2xl p-8 bg-white relative shadow-xl transform md:-translate-y-4">
-                    <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wide whitespace-nowrap">Phổ biến nhất</div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-2">Pro</h3>
-                    <p class="text-slate-500 text-sm mb-6">Cho đội nhóm làm việc</p>
-                    <div class="mb-6">
-                        <span class="text-4xl font-extrabold text-slate-900">299K</span>
-                        <span class="text-slate-500">/tháng</span>
-                    </div>
-                    <ul class="space-y-4 mb-8 text-sm text-slate-600">
-                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-primary"></i> <strong>Không giới hạn</strong> cuộc họp</li>
-                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-primary"></i> Lên đến 4h/cuộc họp</li>
-                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-primary"></i> Dịch 100+ ngôn ngữ</li>
-                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-primary"></i> Tóm tắt Action Items thông minh</li>
-                    </ul>
-                    <button class="w-full py-3 rounded-xl bg-primary text-white font-semibold hover:bg-indigo-700 shadow-md transition-colors" onclick="openModal('auth-modal', 'Đăng ký gói Pro')">Dùng thử gói Pro</button>
-                </div>
-
-                <div class="border border-slate-200 rounded-2xl p-8 bg-white hover:shadow-lg transition-shadow">
-                    <h3 class="text-xl font-bold text-slate-900 mb-2">Doanh nghiệp</h3>
-                    <p class="text-slate-500 text-sm mb-6">Giải pháp tùy chỉnh toàn diện</p>
-                    <div class="mb-6">
-                        <span class="text-4xl font-extrabold text-slate-900">Liên hệ</span>
-                    </div>
-                    <ul class="space-y-4 mb-8 text-sm text-slate-600">
-                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-500"></i> Mọi tính năng của Pro</li>
-                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-500"></i> Triển khai trên Server riêng</li>
-                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-500"></i> Quản lý API & Phân quyền</li>
-                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-green-500"></i> Hỗ trợ kỹ thuật 24/7</li>
-                    </ul>
-                    <button class="w-full py-3 rounded-xl border border-slate-300 font-semibold text-slate-700 hover:bg-slate-50 transition-colors" onclick="alert('Vui lòng liên hệ hotline: 1900 xxxx')">Liên hệ tư vấn</button>
+                    <div class="w-12 h-12 md:w-14 md:h-14 rounded-xl md:rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center text-xl md:text-2xl mb-4 md:mb-6"><i class="fa-solid fa-display"></i></div>
+                    <h3 class="text-lg md:text-xl font-bold text-slate-900 mb-2 md:mb-3">Thu âm Tab không cần Bot</h3>
+                    <p class="text-sm md:text-base text-slate-600">Ghi lại trực tiếp âm thanh cả 2 phía ngay trên trình duyệt, không phải mời Bot lạ vào phòng họp.</p>
                 </div>
             </div>
         </div>
@@ -281,22 +267,6 @@
             <p class="text-xs md:text-sm">&copy; 2026 SmartMeet. Mọi quyền được bảo lưu.</p>
         </div>
     </footer>
-
-    <div id="invite-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm opacity-0 transition-opacity duration-300 px-4">
-        <div class="bg-white p-6 rounded-2xl w-full max-w-md shadow-2xl transform scale-95 transition-transform duration-300">
-            <h3 class="text-xl font-bold mb-2 text-slate-900">Mời Bot vào cuộc họp</h3>
-            <p class="text-slate-500 text-sm mb-5">Dán đường dẫn Google Meet, Zoom hoặc Teams của bạn vào đây để Bot bắt đầu tham gia và dịch.</p>
-            <label class="block text-sm font-medium text-slate-700 mb-1">Đường dẫn cuộc họp (URL)</label>
-            <input type="text" id="meeting-url" placeholder="https://meet.google.com/abc-xyz" class="w-full border border-slate-300 p-3 rounded-lg mb-6 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition text-sm">
-            <div class="flex justify-end gap-3">
-                <button onclick="closeModal('invite-modal')" class="px-4 py-2 text-sm text-slate-600 font-medium hover:bg-slate-100 rounded-lg transition">Hủy bỏ</button>
-                <button onclick="submitInvite()" class="px-4 py-2 text-sm bg-primary text-white font-medium rounded-lg flex items-center gap-2 hover:bg-indigo-700 transition w-32 justify-center">
-                    <span id="btn-text">Thêm Bot</span>
-                    <div id="btn-loader" class="loader hidden"></div>
-                </button>
-            </div>
-        </div>
-    </div>
 
     <div id="auth-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm opacity-0 transition-opacity duration-300 px-4">
         <div class="bg-white p-6 md:p-8 rounded-2xl w-full max-w-sm shadow-2xl transform scale-95 transition-transform duration-300 relative">
@@ -334,123 +304,84 @@
             closeModal('auth-modal');
         }
 
-        function submitInvite() {
-            const urlInput = document.getElementById('meeting-url').value;
-            if(!urlInput) { alert("Vui lòng dán link cuộc họp vào nhé!"); return; }
-            document.getElementById('btn-text').classList.add('hidden');
-            document.getElementById('btn-loader').classList.remove('hidden');
-            setTimeout(() => {
-                document.getElementById('btn-text').classList.remove('hidden');
-                document.getElementById('btn-loader').classList.add('hidden');
-                closeModal('invite-modal');
-                document.getElementById('meeting-url').value = '';
-                document.getElementById('demo').scrollIntoView({behavior: 'smooth'});
-                setTimeout(() => startDemo(), 500);
-            }, 1500);
-        }
-
-        let demoRunning = false;
-        const transcriptData = [
-            { speaker: 'David (CEO)', original: "Alright, let's start. Have you updated the Q3 roadmap?", translated: "Được rồi, chúng ta bắt đầu thôi. Các bạn đã cập nhật lộ trình Quý 3 chưa?" },
-            { speaker: 'Linh (Design)', original: "Yes, I've just uploaded the mockups to Figma.", translated: "Vâng, tôi vừa tải các bản thiết kế lên Figma." },
-            { speaker: 'David (CEO)', original: "Excellent. I need marketing to review it by Friday.", translated: "Tuyệt vời. Tôi cần đội marketing duyệt trước thứ Sáu." }
-        ];
-
-        function startDemo() {
-            if(demoRunning) return;
-            demoRunning = true;
-            const container = document.getElementById('transcript-container');
-            const dot = document.getElementById('recording-dot');
-            const text = document.getElementById('recording-text');
-            const btn = document.getElementById('demo-btn');
-            
-            container.innerHTML = '';
-            dot.classList.replace('bg-slate-600', 'bg-red-500');
-            dot.classList.add('animate-pulse');
-            text.innerText = 'Đang dịch trực tiếp (EN → VI)';
-            text.classList.replace('text-slate-400', 'text-white');
-            if(btn) btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-yellow-500"></i> Demo đang chạy...';
-
-            let i = 0;
-            const interval = setInterval(() => {
-                if(i < transcriptData.length) {
-                    const data = transcriptData[i];
-                    const bgColor = data.speaker.includes('David') ? 'bg-blue-600' : 'bg-emerald-600';
-                    const initial = data.speaker.charAt(0);
-                    const messageHTML = `
-                    <div class="flex gap-2.5 md:gap-3 animate-fade-in-up w-full">
-                        <div class="w-7 h-7 md:w-8 md:h-8 rounded-full ${bgColor} flex items-center justify-center text-white text-[10px] md:text-xs font-bold shrink-0">${initial}</div>
-                        <div class="flex-1 max-w-[85%] md:max-w-none">
-                            <span class="text-[10px] md:text-xs font-semibold text-slate-300 block mb-0.5">${data.speaker}</span>
-                            <p class="text-[11px] md:text-[12px] text-slate-400 mb-1 italic">"${data.original}"</p>
-                            <p class="text-[12px] md:text-[14px] text-white font-medium bg-slate-800 p-2 md:p-2.5 rounded-lg rounded-tl-none inline-block border border-slate-700/50 break-words">${data.translated}</p>
-                        </div>
-                    </div>`;
-                    container.insertAdjacentHTML('beforeend', messageHTML);
-                    container.scrollTop = container.scrollHeight;
-                    i++;
-                } else {
-                    clearInterval(interval);
-                    demoRunning = false;
-                    setTimeout(() => {
-                        dot.classList.remove('animate-pulse');
-                        dot.classList.replace('bg-red-500', 'bg-slate-600');
-                        text.innerText = 'Cuộc họp đã kết thúc';
-                        if(btn) btn.innerHTML = '<i class="fa-solid fa-rotate-right text-yellow-500"></i> Chạy lại Demo';
-                        container.insertAdjacentHTML('beforeend', `
-                            <div class="mt-3 md:mt-4 p-2.5 md:p-3 bg-primary/20 border border-primary/50 rounded-xl text-center animate-fade-in-up mx-2 md:mx-0">
-                                <i class="fa-solid fa-wand-magic-sparkles text-primary mb-1 text-base md:text-lg"></i>
-                                <p class="text-white text-xs md:text-sm font-bold">Đã lưu và Tóm tắt thành công!</p>
-                            </div>
-                        `);
-                        container.scrollTop = container.scrollHeight;
-                    }, 2000);
-                }
-            }, 3000);
+        function startMeetingWithSource(source) {
+            setRecordSource(source);
+            document.getElementById('live-tryout').scrollIntoView({ behavior: 'smooth' });
         }
 
         // ==============================================================
-        // CODE XỬ LÝ GỌI BACKEND (NODE.JS) TẠO BIÊN BẢN HỌP
+        // CODE XỬ LÝ GỌI BACKEND (STREAMING) PHẢN HỒI NHANH TẠO BIÊN BẢN
         // ==============================================================
+        function getApiBaseUrl() {
+            return window.location.protocol === 'file:' ? 'http://localhost:3000' : '';
+        }
+
         async function runAISummary() {
             const textInput = document.getElementById('meeting-input').value.trim();
             if (!textInput) {
-                alert("Vui lòng nhập hoặc dán nội dung cuộc họp vào ô trống!");
+                alert("Vui lòng thu âm hoặc dán nội dung cuộc họp vào ô trống!");
                 return;
             }
 
+            const btn = document.getElementById('summarize-btn');
             const btnText = document.getElementById('btn-ai-text');
             const resultBox = document.getElementById('ai-result-box');
             const resultContent = document.getElementById('ai-result-content');
+            const speedBadge = document.getElementById('ai-speed-badge');
             const icon = document.querySelector('#summarize-btn i');
 
-            // 1. Hiển thị UI trạng thái loading
-            btnText.innerText = "Đang kết nối AI...";
+            const startTime = performance.now();
+            let firstChunkTime = null;
+
+            btnText.innerText = "Đang phân tích nhanh...";
             icon.classList.remove('fa-wand-magic-sparkles');
             icon.classList.add('fa-spinner', 'fa-spin');
-            document.getElementById('summarize-btn').disabled = true;
-            
+            btn.disabled = true;
+
+            speedBadge.classList.add('hidden');
             resultBox.classList.remove('hidden');
-            resultContent.innerHTML = '<div class="flex items-center justify-center py-6 text-slate-500 font-medium"><div class="loader mr-3"></div> Đang phân tích nội dung, vui lòng đợi...</div>';
+            resultContent.innerHTML = '<div class="flex items-center justify-center py-6 text-slate-500 font-medium"><div class="loader mr-3"></div> Đang kết nối AI (Streaming)...</div>';
 
             try {
-                // 2. Gửi dữ liệu tới máy chủ Node.js của bạn đang chạy ở cổng 3000
-                const response = await fetch('http://localhost:3000/api/summarize', {
+                const response = await fetch(`${getApiBaseUrl()}/api/summarize-stream`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ meetingText: textInput })
                 });
 
-                const result = await response.json();
-
-                // 3. Hiển thị kết quả nếu thành công
-                if (result.success) {
-                    resultContent.innerHTML = result.data;
-                } else {
-                    resultContent.innerHTML = `<p class="text-red-500 font-medium text-center">Lỗi: ${result.message}</p>`;
+                if (!response.ok) {
+                    let errMsg = 'Lỗi khi gọi AI';
+                    try {
+                        const errJson = await response.json();
+                        if (errJson.message) errMsg = errJson.message;
+                    } catch (_) {}
+                    resultContent.innerHTML = `<p class="text-red-500 font-medium text-center">${escapeHtml(errMsg)}</p>`;
+                    return;
                 }
+
+                const modelUsed = response.headers.get('X-AI-Model') || 'Gemini Flash';
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder('utf-8');
+                let accumulated = '';
+
+                while (true) {
+                    const { value, done } = await reader.read();
+                    if (done) break;
+                    const chunk = decoder.decode(value, { stream: true });
+                    if (chunk) {
+                        if (firstChunkTime === null) {
+                            firstChunkTime = ((performance.now() - startTime) / 1000).toFixed(2);
+                            btnText.innerText = "Đang nhận kết quả...";
+                        }
+                        accumulated += chunk;
+                        resultContent.innerHTML = accumulated;
+                    }
+                }
+
+                const totalTime = ((performance.now() - startTime) / 1000).toFixed(2);
+                speedBadge.innerText = `⚡ ${modelUsed} • Phản hồi đầu: ${firstChunkTime || totalTime}s • Xong: ${totalTime}s`;
+                speedBadge.classList.remove('hidden');
             } catch (error) {
-                // Xử lý lỗi nếu Backend chưa chạy
                 console.error("Lỗi Fetch:", error);
                 resultContent.innerHTML = `
                     <div class="p-4 bg-red-50 text-red-600 rounded-lg border border-red-200">
@@ -458,102 +389,724 @@
                         <p class="mt-2 text-sm">Vui lòng đảm bảo bạn đã khởi động file <code>server.js</code> (Node.js) ở cổng 3000.</p>
                     </div>`;
             } finally {
-                // 4. Trả lại trạng thái cho nút bấm
                 btnText.innerText = "Phân tích & Tóm tắt bằng AI";
                 icon.classList.remove('fa-spinner', 'fa-spin');
                 icon.classList.add('fa-wand-magic-sparkles');
-                document.getElementById('summarize-btn').disabled = false;
+                btn.disabled = false;
             }
         }
 
         // ==============================================================
-        // CODE XỬ LÝ THU ÂM (SPEECH TO TEXT) BẰNG TRÌNH DUYỆT
+        // THU ÂM ĐA NGÔN NGỮ (VI / EN / JA) + MỐC THỜI GIAN + PHÁT LẠI
         // ==============================================================
-        let recognition;
+        const LANG_CONFIG = {
+            'vi-en': { short: 'VI-EN', speechLang: 'vi-VN', label: 'Việt + Anh', badge: 'bg-indigo-100 text-indigo-700 border-indigo-200' },
+            'ja-JP': { short: 'JA', speechLang: 'ja-JP', label: '日本語', badge: 'bg-rose-100 text-rose-700 border-rose-200' }
+        };
+
+        let currentLang = 'vi-en';
+        let recordSource = 'tab-mic'; // 'tab-mic' (Tab cuộc họp + Micro) | 'mic' (Chỉ Micro)
+        let recognition = null;
         let isRecording = false;
+        let isRecognitionActive = false;
+        let isSwitchingLang = false;
+        let restartTimeout = null;
+        let watchdogInterval = null;
+        let restartFailCount = 0;
 
-        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
-            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-            recognition = new SpeechRecognition();
-            
-            recognition.continuous = true; // Thu âm liên tục không tự ngắt
-            recognition.interimResults = false; // Chỉ lấy kết quả khi nói xong câu
-            recognition.lang = 'vi-VN'; // Nhận diện tiếng Việt
+        let recordingStartTime = null;
+        let lastStoppedElapsed = 0;
+        let timerInterval = null;
+        let utteranceStartSec = null;
+        let segments = [];
 
-            recognition.onstart = function() {
-                isRecording = true;
-                const btn = document.getElementById('record-btn');
-                btn.classList.replace('bg-red-50', 'bg-red-600');
-                btn.classList.replace('text-red-600', 'text-white');
-                btn.classList.add('animate-pulse');
-                document.getElementById('record-text').innerText = 'Đang nghe... (Bấm để dừng)';
-                document.getElementById('meeting-input').placeholder = "Đang lắng nghe, bạn cứ nói đi...";
-            };
+        let mediaRecorder = null;
+        let displayStream = null;
+        let micStream = null;
+        let mixedStream = null;
+        let audioContext = null;
+        let audioChunks = [];
+        let lastRecordedBlob = null;
+        let recordedAudioUrl = null;
+        let wakeLock = null;
 
-            recognition.onresult = function(event) {
-                let finalTranscript = '';
-                for (let i = event.resultIndex; i < event.results.length; ++i) {
-                    if (event.results[i].isFinal) {
-                        finalTranscript += event.results[i][0].transcript + '. \n';
-                    }
-                }
-                
-                const textarea = document.getElementById('meeting-input');
-                // Viết hoa chữ cái đầu và đưa vào ô text
-                if (finalTranscript) {
-                    let capitalized = finalTranscript.charAt(0).toUpperCase() + finalTranscript.slice(1);
-                    textarea.value += capitalized;
-                    textarea.scrollTop = textarea.scrollHeight; // Tự động cuộn xuống cuối
-                }
-            };
+        function setRecordSource(source) {
+            if (isRecording) {
+                alert('Hãy dừng thu âm hiện tại trước khi đổi nguồn thu nhé!');
+                return;
+            }
+            recordSource = source;
 
-            recognition.onerror = function(event) {
-                console.error("Lỗi mic:", event.error);
-                if(event.error === 'not-allowed') {
-                    alert("Bạn cần bấm 'Cho phép' (Allow) sử dụng Micro trên trình duyệt để thu âm nhé!");
-                }
-                stopUI();
-            };
+            const tabBtn = document.getElementById('source-tab-mic');
+            const micBtn = document.getElementById('source-mic');
+            const tip = document.getElementById('tab-audio-tip');
 
-            recognition.onend = function() {
-                // Tự động bật lại nếu người dùng chưa bấm tắt (tránh trình duyệt tự ngắt)
-                if(isRecording) {
-                    recognition.start();
-                } else {
-                    stopUI();
-                }
-            };
-        } else {
-            console.warn("Trình duyệt không hỗ trợ Web Speech API.");
+            if (source === 'tab-mic') {
+                tabBtn.className = 'source-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all whitespace-nowrap bg-indigo-600 text-white border-indigo-600 shadow-sm inline-flex items-center gap-1.5';
+                micBtn.className = 'source-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all whitespace-nowrap bg-white text-indigo-600 border-indigo-200 hover:border-indigo-400 hover:bg-indigo-50/50 inline-flex items-center gap-1.5';
+                if (tip) tip.classList.remove('hidden');
+            } else {
+                micBtn.className = 'source-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all whitespace-nowrap bg-indigo-600 text-white border-indigo-600 shadow-sm inline-flex items-center gap-1.5';
+                tabBtn.className = 'source-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all whitespace-nowrap bg-white text-indigo-600 border-indigo-200 hover:border-indigo-400 hover:bg-indigo-50/50 inline-flex items-center gap-1.5';
+                if (tip) tip.classList.add('hidden');
+            }
         }
 
-        function toggleRecording() {
-            if (!recognition) {
-                alert("Trình duyệt của bạn không hỗ trợ tính năng này. Hãy thử dùng Google Chrome nhé!");
+        function escapeHtml(str) {
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function formatElapsed(totalSeconds) {
+            const sec = Math.max(0, Math.floor(totalSeconds));
+            const m = String(Math.floor(sec / 60)).padStart(2, '0');
+            const s = String(sec % 60).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function formatClockTime(date = new Date()) {
+            return date.toLocaleTimeString('vi-VN', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        }
+
+        function getElapsedSeconds() {
+            if (isRecording && recordingStartTime) {
+                return (Date.now() - recordingStartTime) / 1000;
+            }
+            return lastStoppedElapsed;
+        }
+
+        function setLanguage(langCode) {
+            if (!LANG_CONFIG[langCode]) return;
+            currentLang = langCode;
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.className = 'lang-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all whitespace-nowrap inline-flex items-center gap-1.5 bg-white text-slate-600 border-slate-200 hover:border-indigo-400 hover:text-indigo-600';
+                const badge = btn.querySelector('span');
+                if (badge) badge.className = 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600';
+            });
+            const activeBtn = document.getElementById(`lang-${langCode}`);
+            if (activeBtn) {
+                activeBtn.className = 'lang-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all whitespace-nowrap inline-flex items-center gap-1.5 bg-indigo-600 text-white border-indigo-600 shadow-sm';
+                const badge = activeBtn.querySelector('span');
+                if (badge) badge.className = 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/20 text-white';
+            }
+
+            document.getElementById('live-interim-lang').innerText = LANG_CONFIG[langCode].short;
+
+            if (recognition) {
+                recognition.lang = LANG_CONFIG[langCode].speechLang;
+                if (isRecording) {
+                    // Đổi ngôn ngữ mượt ngay trong lúc đang thu âm mà không ngắt ghi âm hay reset đồng hồ
+                    isSwitchingLang = true;
+                    document.getElementById('live-interim-text').innerText = `Đã chuyển sang ${LANG_CONFIG[langCode].label}, đang lắng nghe...`;
+                    try { recognition.stop(); } catch (_) {}
+                }
+            }
+        }
+
+        function createSpeechRecognitionInstance() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                console.warn("Trình duyệt không hỗ trợ Web Speech API.");
+                return null;
+            }
+
+            const rec = new SpeechRecognition();
+            rec.continuous = true;
+            rec.interimResults = true; // Phản hồi chữ tức thì ngay khi đang nói
+            rec.maxAlternatives = 1;
+            rec.lang = LANG_CONFIG[currentLang].speechLang;
+
+            rec.onstart = function() {
+                isRecognitionActive = true;
+                isSwitchingLang = false;
+                restartFailCount = 0;
+                updateRecordingUI(true);
+            };
+
+            rec.onresult = function(event) {
+                let interimTranscript = '';
+                let finalParts = [];
+
+                for (let i = event.resultIndex; i < event.results.length; ++i) {
+                    const transcript = event.results[i][0].transcript.trim();
+                    if (!transcript) continue;
+
+                    if (utteranceStartSec === null) {
+                        utteranceStartSec = getElapsedSeconds();
+                    }
+
+                    if (event.results[i].isFinal) {
+                        finalParts.push(transcript);
+                    } else {
+                        interimTranscript += (interimTranscript ? ' ' : '') + transcript;
+                    }
+                }
+
+                // Hiển thị tức thì câu đang nói (giảm độ trễ cảm nhận về gần 0ms)
+                const interimEl = document.getElementById('live-interim-text');
+                if (interimTranscript) {
+                    const elapsedTag = formatElapsed(utteranceStartSec ?? getElapsedSeconds());
+                    interimEl.innerText = `[${elapsedTag}] ${interimTranscript}...`;
+                }
+
+                if (finalParts.length > 0) {
+                    const rawText = finalParts.join(' ');
+                    const formattedText = currentLang === 'ja-JP'
+                        ? rawText
+                        : rawText.charAt(0).toUpperCase() + rawText.slice(1);
+
+                    const secMark = utteranceStartSec !== null ? utteranceStartSec : getElapsedSeconds();
+                    utteranceStartSec = null;
+
+                    addTranscriptSegment({
+                        seconds: secMark,
+                        elapsed: formatElapsed(secMark),
+                        clock: formatClockTime(),
+                        lang: currentLang,
+                        text: formattedText
+                    });
+
+                    interimEl.innerText = `Đang lắng nghe (${LANG_CONFIG[currentLang].label})...`;
+                }
+            };
+
+            rec.onerror = function(event) {
+                if (event.error === 'no-speech' || event.error === 'aborted') {
+                    return; // Bỏ qua im lặng tạm thời hoặc khi đổi ngôn ngữ
+                }
+                console.warn("SpeechRecognition error:", event.error);
+                if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+                    alert("Bạn cần bấm 'Cho phép' (Allow) sử dụng Micro trên trình duyệt để thu âm nhé!");
+                    stopAllRecording();
+                    return;
+                }
+                // Lỗi tạm thời (network, audio-capture...): giữ nguyên MediaRecorder và tự kết nối lại SpeechRecognition
+                isRecognitionActive = false;
+                if (isRecording) {
+                    scheduleRecognitionRestart(500);
+                }
+            };
+
+            rec.onend = function() {
+                isRecognitionActive = false;
+                if (isRecording) {
+                    // Chrome tự ngắt Web Speech API mỗi ~30-60s -> tự động nối lại ngay lập tức để ghi âm không giới hạn thời gian
+                    scheduleRecognitionRestart(isSwitchingLang ? 80 : 120);
+                } else {
+                    updateRecordingUI(false);
+                }
+            };
+
+            return rec;
+        }
+
+        function initSpeechRecognition() {
+            recognition = createSpeechRecognitionInstance();
+        }
+
+        function scheduleRecognitionRestart(delayMs = 150) {
+            clearTimeout(restartTimeout);
+            restartTimeout = setTimeout(() => {
+                if (!isRecording || isRecognitionActive) return;
+
+                try {
+                    // Tạo instance mới nếu lỗi lặp lại để tránh kẹt trạng thái của Chrome
+                    if (!recognition || restartFailCount >= 2) {
+                        recognition = createSpeechRecognitionInstance();
+                    }
+                    if (!recognition) return;
+                    recognition.lang = LANG_CONFIG[currentLang].speechLang;
+                    recognition.start();
+                } catch (err) {
+                    restartFailCount++;
+                    const backoff = Math.min(2000, 300 * restartFailCount);
+                    scheduleRecognitionRestart(backoff);
+                }
+            }, delayMs);
+        }
+
+        function startRecognitionWatchdog() {
+            clearInterval(watchdogInterval);
+            watchdogInterval = setInterval(() => {
+                if (isRecording && !isRecognitionActive && !isSwitchingLang) {
+                    scheduleRecognitionRestart(100);
+                }
+            }, 2500);
+        }
+
+        function stopRecognitionWatchdog() {
+            clearInterval(watchdogInterval);
+            watchdogInterval = null;
+            clearTimeout(restartTimeout);
+            restartTimeout = null;
+        }
+
+        function addTranscriptSegment(seg) {
+            segments.push(seg);
+            const langMeta = LANG_CONFIG[seg.lang] || (seg.lang === 'JA' ? LANG_CONFIG['ja-JP'] : LANG_CONFIG['vi-en']);
+            const speakerLabel = seg.speaker ? `${seg.speaker}: ` : '';
+            const clockPart = seg.clock ? ` | ${seg.clock}` : '';
+
+            // 1. Đồng bộ vào ô textarea (để chỉnh sửa hoặc gửi AI)
+            const textarea = document.getElementById('meeting-input');
+            const translationSuffix = seg.translation ? ` (Dịch: ${seg.translation})` : '';
+            const line = `[${seg.elapsed}${clockPart} | ${langMeta.short}] ${speakerLabel}${seg.text}${translationSuffix}`;
+            textarea.value += (textarea.value && !textarea.value.endsWith('\n') ? '\n' : '') + line + '\n';
+            textarea.scrollTop = textarea.scrollHeight;
+
+            // 2. Thêm vào danh sách Timeline có thể bấm mốc thời gian để nghe lại
+            const wrapper = document.getElementById('timeline-wrapper');
+            const list = document.getElementById('timeline-list');
+            wrapper.classList.remove('hidden');
+            document.getElementById('segment-count').innerText = segments.length;
+
+            const speakerBadgeHtml = seg.speaker
+                ? `<span class="text-[11px] font-semibold text-slate-700">${escapeHtml(seg.speaker)}</span>`
+                : '';
+            const translationHtml = seg.translation
+                ? `<p class="text-xs text-indigo-700 bg-indigo-50/70 px-2 py-1 rounded mt-1">→ ${escapeHtml(seg.translation)}</p>`
+                : '';
+
+            const rowHtml = `
+                <div class="flex items-start gap-2.5 p-2.5 bg-white rounded-lg border border-slate-200/80 hover:border-primary/40 transition-colors animate-fade-in-up">
+                    <button type="button" onclick="seekAudioTo(${Number(seg.seconds || 0).toFixed(1)})" title="Bấm để nghe lại đoạn tại ${seg.elapsed}" class="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-50 hover:bg-primary hover:text-white text-primary font-mono text-xs font-bold transition-colors">
+                        <i class="fa-solid fa-play text-[9px]"></i> ${seg.elapsed}
+                    </button>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex flex-wrap items-center gap-2 mb-0.5">
+                            ${speakerBadgeHtml}
+                            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded border ${langMeta.badge}">${langMeta.short}</span>
+                            ${seg.clock ? `<span class="text-[11px] text-slate-400 font-mono">${seg.clock}</span>` : ''}
+                        </div>
+                        <p class="text-sm text-slate-700 break-words">${escapeHtml(seg.text)}</p>
+                        ${translationHtml}
+                    </div>
+                </div>`;
+            list.insertAdjacentHTML('beforeend', rowHtml);
+            list.scrollTop = list.scrollHeight;
+        }
+
+        function cleanupAudioStreams() {
+            if (displayStream) {
+                displayStream.getTracks().forEach(track => track.stop());
+                displayStream = null;
+            }
+            if (micStream) {
+                micStream.getTracks().forEach(track => track.stop());
+                micStream = null;
+            }
+            mixedStream = null;
+            if (audioContext) {
+                audioContext.close().catch(() => {});
+                audioContext = null;
+            }
+        }
+
+        async function startAudioCapture() {
+            audioChunks = [];
+            lastRecordedBlob = null;
+
+            if (recordSource === 'tab-mic') {
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+                    alert('Trình duyệt của bạn không hỗ trợ thu âm Tab cuộc họp. Hãy dùng Google Chrome hoặc Microsoft Edge trên máy tính nhé!');
+                    return false;
+                }
+
+                // 1. Chọn Tab Google Meet / Zoom / Teams có chia sẻ âm thanh
+                try {
+                    displayStream = await navigator.mediaDevices.getDisplayMedia({
+                        video: { displaySurface: 'browser' },
+                        audio: {
+                            echoCancellation: false,
+                            noiseSuppression: false,
+                            autoGainControl: false
+                        },
+                        preferCurrentTab: false,
+                        systemAudio: 'include'
+                    });
+                } catch (err) {
+                    console.warn('Người dùng hủy chọn Tab cuộc họp:', err);
+                    return false;
+                }
+
+                const tabAudioTracks = displayStream.getAudioTracks();
+                if (tabAudioTracks.length === 0) {
+                    alert('⚠️ Bạn chưa bật tùy chọn "Chia sẻ âm thanh thẻ" (Share tab audio)!\n\nHệ thống vẫn tiếp tục thu bằng Micro của bạn. Để thu được cả tiếng người bên kia trong cuộc họp, hãy dừng rồi bật lại nút "Chia sẻ âm thanh thẻ" nhé.');
+                }
+
+                // Tự động dừng gọn gàng nếu người dùng bấm "Stop sharing" trên thanh Chrome
+                displayStream.getTracks().forEach(track => {
+                    track.onended = () => {
+                        if (isRecording) stopAllRecording();
+                    };
+                });
+
+                // 2. Lấy thêm Micro của bạn để trộn cả 2 phía
+                try {
+                    micStream = await navigator.mediaDevices.getUserMedia({
+                        audio: { echoCancellation: true, noiseSuppression: true }
+                    });
+                } catch (err) {
+                    console.warn('Không lấy được Micro, chỉ thu âm từ Tab cuộc họp:', err);
+                    micStream = null;
+                }
+
+                // 3. Trộn âm thanh Tab + Micro thành 1 luồng duy nhất qua Web Audio API
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                audioContext = new AudioCtx();
+                const destination = audioContext.createMediaStreamDestination();
+
+                if (tabAudioTracks.length > 0) {
+                    const tabOnlyStream = new MediaStream(tabAudioTracks);
+                    const tabSource = audioContext.createMediaStreamSource(tabOnlyStream);
+                    tabSource.connect(destination);
+                }
+                if (micStream && micStream.getAudioTracks().length > 0) {
+                    const micSource = audioContext.createMediaStreamSource(micStream);
+                    micSource.connect(destination);
+                }
+
+                if (destination.stream.getAudioTracks().length === 0) {
+                    cleanupAudioStreams();
+                    alert('Không có nguồn âm thanh nào khả dụng. Hãy bật "Chia sẻ âm thanh thẻ" hoặc cấp quyền Micro rồi thử lại.');
+                    return false;
+                }
+
+                mixedStream = destination.stream;
+            } else {
+                // Chế độ Chỉ Micro
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    return true;
+                }
+                try {
+                    micStream = await navigator.mediaDevices.getUserMedia({
+                        audio: { echoCancellation: true, noiseSuppression: true }
+                    });
+                    mixedStream = micStream;
+                } catch (err) {
+                    console.warn('Không thể ghi file audio từ Micro:', err);
+                    return true;
+                }
+            }
+
+            if (typeof MediaRecorder === 'undefined' || !mixedStream) {
+                return true;
+            }
+
+            const mimeType = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
+                ? 'audio/webm;codecs=opus'
+                : (MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '');
+
+            const options = mimeType
+                ? { mimeType, audioBitsPerSecond: 32000 }
+                : { audioBitsPerSecond: 32000 };
+
+            mediaRecorder = new MediaRecorder(mixedStream, options);
+
+            mediaRecorder.ondataavailable = (e) => {
+                if (e.data && e.data.size > 0) audioChunks.push(e.data);
+            };
+
+            mediaRecorder.onstop = () => {
+                if (audioChunks.length > 0) {
+                    if (recordedAudioUrl) URL.revokeObjectURL(recordedAudioUrl);
+                    const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+                    lastRecordedBlob = blob;
+                    recordedAudioUrl = URL.createObjectURL(blob);
+                    const audioEl = document.getElementById('recorded-audio');
+                    audioEl.src = recordedAudioUrl;
+
+                    // Sửa lỗi Chrome WebM hiển thị 0:00 / Infinity để thanh tua và mốc thời gian chạy chuẩn
+                    audioEl.onloadedmetadata = () => {
+                        if (audioEl.duration === Infinity || isNaN(audioEl.duration)) {
+                            audioEl.currentTime = 1e101;
+                            audioEl.ontimeupdate = () => {
+                                audioEl.ontimeupdate = null;
+                                audioEl.currentTime = 0;
+                            };
+                        }
+                    };
+
+                    const durationBadge = document.getElementById('audio-duration-badge');
+                    if (durationBadge) {
+                        const sizeMb = (blob.size / (1024 * 1024)).toFixed(2);
+                        durationBadge.innerText = `Thời lượng: ${formatElapsed(lastStoppedElapsed)} • ${sizeMb} MB`;
+                        durationBadge.classList.remove('hidden');
+                    }
+
+                    const dlBtn = document.getElementById('download-audio-btn');
+                    dlBtn.href = recordedAudioUrl;
+                    dlBtn.download = `SmartMeet-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.webm`;
+                    document.getElementById('audio-playback-box').classList.remove('hidden');
+                }
+                cleanupAudioStreams();
+            };
+
+            mediaRecorder.start(1000);
+            return true;
+        }
+
+        async function transcribeRecordedAudio() {
+            if (!lastRecordedBlob || lastRecordedBlob.size === 0) {
+                alert('Chưa có bản ghi âm để AI chép lời.');
                 return;
             }
 
-            if (isRecording) {
-                isRecording = false;
-                recognition.stop(); // Dừng thu âm
-                stopUI();
-            } else {
-                // Bắt đầu thu âm
-                document.getElementById('meeting-input').value = ''; // Xóa chữ cũ
-                recognition.start();
+            const btn = document.getElementById('transcribe-audio-btn');
+            const btnText = document.getElementById('transcribe-btn-text');
+            const icon = btn.querySelector('i');
+
+            btn.disabled = true;
+            btnText.innerText = 'Gemini 3.5 đang nghe & chép lời...';
+            icon.className = 'fa-solid fa-spinner fa-spin';
+
+            try {
+                const startTime = performance.now();
+                const response = await fetch(`${getApiBaseUrl()}/api/transcribe-audio`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': lastRecordedBlob.type || 'audio/webm',
+                        'X-Lang-Hint': currentLang
+                    },
+                    body: lastRecordedBlob
+                });
+
+                const result = await response.json();
+                if (!response.ok || !result.success) {
+                    alert(result.message || 'Lỗi khi chép lời âm thanh bằng AI.');
+                    return;
+                }
+
+                if (!result.segments || result.segments.length === 0) {
+                    alert('AI không phát hiện lời nói rõ ràng trong đoạn ghi âm này.');
+                    return;
+                }
+
+                // Làm mới timeline & transcript bằng kết quả chép lời đầy đủ cả 2 phía từ AI
+                segments = [];
+                document.getElementById('timeline-list').innerHTML = '';
+                document.getElementById('meeting-input').value = '';
+
+                result.segments.forEach(item => {
+                    const sec = Number(item.seconds) || 0;
+                    addTranscriptSegment({
+                        seconds: sec,
+                        elapsed: item.time || formatElapsed(sec),
+                        clock: '',
+                        lang: item.lang === 'JA' ? 'ja-JP' : 'vi-en',
+                        speaker: item.speaker || '',
+                        text: item.text || '',
+                        translation: item.translation || ''
+                    });
+                });
+
+                const tookSec = ((performance.now() - startTime) / 1000).toFixed(1);
+                btnText.innerText = `Đã chép xong (${result.segments.length} đoạn • ${tookSec}s)`;
+                setTimeout(() => {
+                    btnText.innerText = 'Chép lời AI cả 2 phía + Mốc giờ';
+                }, 4000);
+            } catch (err) {
+                console.error('Lỗi chép lời audio:', err);
+                alert('Không thể kết nối đến server để chép lời. Hãy đảm bảo server.js đang chạy.');
+            } finally {
+                btn.disabled = false;
+                icon.className = 'fa-solid fa-sparkles';
             }
         }
 
-        function stopUI() {
-            const btn = document.getElementById('record-btn');
-            btn.classList.replace('bg-red-600', 'bg-red-50');
-            btn.classList.replace('text-white', 'text-red-600');
-            btn.classList.remove('animate-pulse');
-            document.getElementById('record-text').innerText = 'Thu âm trực tiếp';
-            document.getElementById('meeting-input').placeholder = "Bấm nút Thu âm và thử nói gì đó, hoặc dán văn bản vào đây...";
+        async function requestWakeLock() {
+            if ('wakeLock' in navigator) {
+                try {
+                    wakeLock = await navigator.wakeLock.request('screen');
+                } catch (_) {}
+            }
         }
+
+        function releaseWakeLock() {
+            if (wakeLock) {
+                wakeLock.release().catch(() => {});
+                wakeLock = null;
+            }
+        }
+
+        function startTimer() {
+            lastStoppedElapsed = 0;
+            recordingStartTime = Date.now();
+            document.getElementById('meeting-timer').innerText = '00:00';
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                document.getElementById('meeting-timer').innerText = formatElapsed(getElapsedSeconds());
+            }, 500);
+        }
+
+        function stopTimer() {
+            if (recordingStartTime) {
+                lastStoppedElapsed = (Date.now() - recordingStartTime) / 1000;
+            }
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+
+        function updateRecordingUI(active) {
+            const btn = document.getElementById('record-btn');
+            const dot = document.getElementById('live-dot');
+            const interimBox = document.getElementById('live-interim-box');
+            const timerBadge = document.getElementById('meeting-timer-badge');
+            const icon = document.getElementById('mic-icon');
+
+            if (active) {
+                btn.classList.remove('bg-red-600', 'hover:bg-red-700', 'shadow-red-200');
+                btn.classList.add('bg-slate-900', 'hover:bg-slate-800', 'shadow-slate-300');
+                if (icon) icon.className = 'fa-solid fa-stop';
+                dot.classList.remove('bg-slate-400');
+                dot.classList.add('bg-red-500', 'animate-ping');
+                timerBadge.classList.replace('bg-slate-100', 'bg-red-50');
+                timerBadge.classList.replace('text-slate-700', 'text-red-600');
+                document.getElementById('record-text').innerText = 'Dừng thu âm';
+                interimBox.classList.remove('hidden');
+                document.getElementById('live-interim-source').innerText = recordSource === 'tab-mic' ? 'Tab + Mic' : 'Micro';
+                document.getElementById('live-interim-lang').innerText = LANG_CONFIG[currentLang].short;
+                document.getElementById('live-interim-text').innerText = recordSource === 'tab-mic'
+                    ? `Đang thu âm Tab cuộc họp + Micro (${LANG_CONFIG[currentLang].label})...`
+                    : `Đang lắng nghe (${LANG_CONFIG[currentLang].label})...`;
+            } else {
+                btn.classList.remove('bg-slate-900', 'hover:bg-slate-800', 'shadow-slate-300');
+                btn.classList.add('bg-red-600', 'hover:bg-red-700', 'shadow-red-200');
+                if (icon) icon.className = 'fa-solid fa-circle-dot';
+                dot.classList.remove('bg-red-500', 'animate-ping');
+                dot.classList.add('bg-slate-400');
+                timerBadge.classList.replace('bg-red-50', 'bg-slate-100');
+                timerBadge.classList.replace('text-red-600', 'text-slate-700');
+                document.getElementById('record-text').innerText = 'Bắt đầu thu âm';
+                interimBox.classList.add('hidden');
+            }
+        }
+
+        async function toggleRecording() {
+            if (isRecording) {
+                stopAllRecording();
+                return;
+            }
+
+            // 1. Khởi tạo thu âm Tab cuộc họp + Micro (hoặc Chỉ Micro) trước
+            const captured = await startAudioCapture();
+            if (!captured) {
+                return; // Người dùng đã bấm Hủy khi chọn Tab
+            }
+
+            isRecording = true;
+            restartFailCount = 0;
+            utteranceStartSec = null;
+            updateRecordingUI(true);
+            startTimer();
+            requestWakeLock();
+
+            // 2. Bật nhận diện giọng nói tức thì (nếu trình duyệt hỗ trợ)
+            if (!recognition) {
+                recognition = createSpeechRecognitionInstance();
+            }
+            if (recognition) {
+                recognition.lang = LANG_CONFIG[currentLang].speechLang;
+                startRecognitionWatchdog();
+                try {
+                    recognition.start();
+                } catch (e) {
+                    scheduleRecognitionRestart(200);
+                }
+            }
+        }
+
+        function stopAllRecording() {
+            isRecording = false;
+            isRecognitionActive = false;
+            isSwitchingLang = false;
+            utteranceStartSec = null;
+            stopRecognitionWatchdog();
+            releaseWakeLock();
+            stopTimer();
+            if (recognition) {
+                try { recognition.stop(); } catch (_) {}
+            }
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                try { mediaRecorder.stop(); } catch (_) {}
+            } else {
+                cleanupAudioStreams();
+            }
+            updateRecordingUI(false);
+        }
+
+        function seekAudioTo(seconds) {
+            const audioEl = document.getElementById('recorded-audio');
+            if (!recordedAudioUrl || !audioEl.src) {
+                alert(isRecording
+                    ? 'Hãy bấm "Dừng thu âm" để lưu bản ghi âm, sau đó bấm lại mốc thời gian này để nghe lại đúng đoạn đã nói nhé!'
+                    : 'Chưa có file ghi âm cho đoạn này.');
+                return;
+            }
+            audioEl.currentTime = Math.max(0, Number(seconds) || 0);
+            audioEl.play().catch(() => {});
+        }
+
+        function insertManualTimestamp() {
+            const textarea = document.getElementById('meeting-input');
+            const elapsed = formatElapsed(getElapsedSeconds());
+            const clock = formatClockTime();
+            const langShort = LANG_CONFIG[currentLang].short;
+            const prefix = `[${elapsed} | ${clock} | ${langShort}] `;
+            const needsNewline = textarea.value.length > 0 && !textarea.value.endsWith('\n');
+            textarea.value += (needsNewline ? '\n' : '') + prefix;
+            textarea.focus();
+            textarea.scrollTop = textarea.scrollHeight;
+        }
+
+        function copyTranscript() {
+            const val = document.getElementById('meeting-input').value.trim();
+            if (!val) return;
+            navigator.clipboard.writeText(val).then(() => {
+                alert('Đã sao chép toàn bộ nội dung cuộc họp kèm mốc thời gian!');
+            });
+        }
+
+        function downloadTranscript() {
+            const val = document.getElementById('meeting-input').value.trim();
+            if (!val) {
+                alert('Chưa có nội dung để tải xuống.');
+                return;
+            }
+            const blob = new Blob([val], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `SmartMeet-notes-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.txt`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function clearMeetingData() {
+            if (isRecording) stopAllRecording();
+            segments = [];
+            recordingStartTime = null;
+            lastStoppedElapsed = 0;
+            document.getElementById('meeting-timer').innerText = '00:00';
+            document.getElementById('meeting-input').value = '';
+            document.getElementById('timeline-list').innerHTML = '';
+            document.getElementById('segment-count').innerText = '0';
+            document.getElementById('timeline-wrapper').classList.add('hidden');
+            document.getElementById('audio-playback-box').classList.add('hidden');
+            document.getElementById('ai-result-box').classList.add('hidden');
+            if (recordedAudioUrl) {
+                URL.revokeObjectURL(recordedAudioUrl);
+                recordedAudioUrl = null;
+                lastRecordedBlob = null;
+                document.getElementById('recorded-audio').removeAttribute('src');
+            }
+        }
+
+        initSpeechRecognition();
     </script>
 </body>
 </html>
-
-```
