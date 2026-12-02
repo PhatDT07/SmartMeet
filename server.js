@@ -83,26 +83,27 @@ function cleanHtmlChunk(text) {
 async function getWorkingStream(content, maxOutputTokens = 4096) {
     const genAI = getGenAIClient();
     if (!genAI) {
-        const err = new Error('Chưa điền GEMINI_API_KEY trong file .env. Mở file .env và dán API key của bạn vào dòng GEMINI_API_KEY=...');
+        const err = new Error('Chưa cấu hình GEMINI_API_KEY trên server.');
         err.statusCode = 400;
         throw err;
     }
 
     let lastError;
     for (const modelName of DEFAULT_MODELS) {
-        try {
-            const model = genAI.getGenerativeModel({
-                model: modelName,
-                generationConfig: {
-                    temperature: 0.2,
-                    maxOutputTokens
-                }
-            });
-            const streamResult = await model.generateContentStream(content);
-            return { streamResult, modelName };
-        } catch (err) {
-            lastError = err;
-            console.warn(`Model ${modelName} thất bại, thử model dự phòng...`, err.message);
+        // Thử tắt thinking để tốc độ phản hồi nhanh nhất; nếu model không hỗ trợ thì chạy chuẩn
+        const configs = [
+            { temperature: 0.2, maxOutputTokens, thinkingConfig: { thinkingBudget: 0 } },
+            { temperature: 0.2, maxOutputTokens }
+        ];
+        for (const generationConfig of configs) {
+            try {
+                const model = genAI.getGenerativeModel({ model: modelName, generationConfig });
+                const streamResult = await model.generateContentStream(content, { timeout: 25000 });
+                return { streamResult, modelName };
+            } catch (err) {
+                lastError = err;
+                console.warn(`Model ${modelName} thất bại, thử cấu hình/model dự phòng...`, err.message);
+            }
         }
     }
     throw lastError;
