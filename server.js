@@ -6,15 +6,35 @@ const cors = require('cors');
 const { GoogleGenerativeAI } = require('@google/generative-ai');
 
 const app = express();
-app.use(cors());
+app.use(cors({
+    origin: '*',
+    exposedHeaders: ['X-AI-Model']
+}));
 app.use(express.json({ limit: '2mb' }));
 
-// Serve SmartMeet.html tại trang chủ (đọc trực tiếp để tương thích cả local lẫn Vercel Functions)
+// Health check cho backend
+app.get('/api/health', (req, res) => {
+    res.json({
+        ok: true,
+        model: DEFAULT_MODELS[0],
+        hasApiKey: Boolean(getGenAIClient())
+    });
+});
+
+// Serve SmartMeet.html tại trang chủ nếu có (khi chạy local), hoặc trả JSON thông tin API (khi chạy backend độc lập)
 const htmlPath = path.join(__dirname, 'SmartMeet.html');
 app.get('/', (req, res) => {
-    const html = fs.readFileSync(htmlPath, 'utf8');
-    res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.send(html);
+    if (fs.existsSync(htmlPath)) {
+        const html = fs.readFileSync(htmlPath, 'utf8');
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        return res.send(html);
+    }
+    res.json({
+        service: 'SmartMeet AI Backend',
+        ok: true,
+        model: DEFAULT_MODELS[0],
+        endpoints: ['/api/health', '/api/summarize-stream', '/api/summarize', '/api/transcribe-audio']
+    });
 });
 
 // Khởi tạo Gemini API ưu tiên dòng Gemini 3.5 tốc độ cao (có fallback tự động)
@@ -60,7 +80,7 @@ function cleanHtmlChunk(text) {
     return text.replace(/```html\s*/gi, '').replace(/```/g, '');
 }
 
-async function getWorkingStream(content, maxOutputTokens = 1024) {
+async function getWorkingStream(content, maxOutputTokens = 4096) {
     const genAI = getGenAIClient();
     if (!genAI) {
         const err = new Error('Chưa điền GEMINI_API_KEY trong file .env. Mở file .env và dán API key của bạn vào dòng GEMINI_API_KEY=...');
@@ -130,7 +150,7 @@ Yêu cầu định dạng:
             { text: audioPrompt }
         ];
 
-        const { streamResult, modelName } = await getWorkingStream(contentParts, 4096);
+        const { streamResult, modelName } = await getWorkingStream(contentParts, 8192);
         const response = await streamResult.response;
         let rawText = response.text().trim();
         rawText = rawText.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```$/i, '').trim();
